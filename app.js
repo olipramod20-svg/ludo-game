@@ -26,7 +26,9 @@
   function globalPos(p,step){return (START[p.color]+step)%52}
   function pawnHome(p){return p.pawns.filter(x=>x===57).length}
   function nextPlayer(){if(gameOver)return;rolled=null;turn=(turn+1)%players.length;turns++;$("#turnNumber").textContent="TURN "+String(turns+1).padStart(2,"0");render();if(players[turn].cpu)setTimeout(cpuTurn,650);}
+  function persistGame(){try{localStorage.setItem("ludo-royale-game",JSON.stringify({players,turn,turns,gameOver,count,mode}))}catch{}}
   function render(){
+    if(!players.length){$("#activePlayer").textContent="Ready when you are";$("#rollBtn").disabled=true;$("#diceHint").innerHTML="Start a game to roll<span>Tap the dice or press Space</span>";$("#moveStatus").textContent="Choose your players, then start.";board.querySelectorAll(".token").forEach(e=>e.remove());return}
     const p=players[turn];$("#activePlayer").innerHTML=`<i class="player-swatch" style="background:${SWATCH[p.color]};color:${SWATCH[p.color]}"></i>${p.name}${p.cpu?' <small style="color:#8690a0;font:10px var(--body)">(CPU)</small>':''}`;
     $("#diceFace").textContent=rolled?["","⚀","⚁","⚂","⚃","⚄","⚅"][rolled]:"⚄";$("#rollBtn").disabled=!gameStarted||gameOver||rolled!==null;
     $("#diceHint").innerHTML=rolled?`You rolled a <b>${rolled}</b><span>${validMoves(p,rolled).length?"Choose a glowing pawn":"No valid move"}</span>`:gameStarted?"Roll to begin your turn<span>Tap the dice or press Space</span>":"Start a game to roll<span>Tap the dice or press Space</span>";
@@ -40,6 +42,7 @@
       if(rolled&&pi===turn&&validMoves(pl,rolled).includes(ti))token.classList.add("movable");
       token.addEventListener("click",()=>movePawn(pi,ti));board.append(token);
     }));
+    persistGame();
   }
   function placeToken(el,r,c,pi,ti){const same=[];players.forEach((pl,pj)=>pl.pawns.forEach((s,tj)=>{if(s>=0&&s<=51){const [rr,cc]=TRACK[globalPos(pl,s)];if(rr===r&&cc===c)same.push([pj,tj])}}));const idx=Math.max(0,same.findIndex(x=>x[0]===pi&&x[1]===ti));const offsets=[[0,0],[-18,-18],[18,-18],[-18,18],[18,18]][idx%5];el.style.position="absolute";el.style.left=((c+.5)/15*100+offsets[0]*.12)+"%";el.style.top=((r+.5)/15*100+offsets[1]*.12)+"%";el.style.transform="translate(-50%,-50%)";el.style.width="5.3%";el.style.height="5.3%";}
   function validMoves(p,d){return p.pawns.map((s,i)=>s<57&&(s===-1?d===6:s+d<=57)?i:-1).filter(i=>i>=0)}
@@ -65,4 +68,5 @@
   // Restore a friendly default game on first load and save its settings locally.
   $("#startBtn").addEventListener("click",()=>{try{localStorage.setItem("ludo-royale-settings",JSON.stringify({count,mode}))}catch{}});
   try{const saved=JSON.parse(localStorage.getItem("ludo-royale-settings")||"null");if(saved){count=Math.min(4,Math.max(2,saved.count||4));mode=saved.mode==="computer"?"computer":"friends";$("#playerCount").querySelectorAll("button").forEach(b=>b.classList.toggle("selected",+b.dataset.count===count));$("#modeSelect").value=mode;renderSetup()}}catch{}
+  try{const saved=JSON.parse(localStorage.getItem("ludo-royale-game")||"null");if(saved&&Array.isArray(saved.players)&&saved.players.length>=2){players=saved.players;turn=Math.max(0,Math.min(saved.turn||0,players.length-1));turns=saved.turns||0;gameOver=!!saved.gameOver;gameStarted=true;count=players.length;mode=players.some(p=>p.cpu)?"computer":"friends";$("#playerCount").querySelectorAll("button").forEach(b=>b.classList.toggle("selected",+b.dataset.count===count));$("#modeSelect").value=mode;renderSetup();render();if(gameOver){const champion=players.find(p=>pawnHome(p)===4);if(champion){$("#winnerText").textContent=champion.name+" wins!";$("#winOverlay").hidden=false}}}}catch{}
 })();
