@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Ludo Royale — Roll. Race. Rule.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ludo Royale home"><span class="brand-mark">✦</span><span>LUDO<span class="brand-light">ROYAL</span></span></a>
+      <div class="top-actions"><span class="online-dot"></span><span class="online-label">LOCAL GAME</span><button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♫</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow"><span></span> THE CLASSIC, REIMAGINED</p><h1>Roll. Race.<br><em>Rule the board.</em></h1><p class="hero-copy">A little luck. A lot of strategy. Gather your crew and make your move.</p></div>
+        <div class="hero-badge"><span class="badge-star">✦</span><span>EST. 2024<br><b>GOOD TIMES</b></span></div>
+      </section>
+      <section class="game-layout">
+        <aside class="side-panel">
+          <div class="panel-heading"><div><span class="section-kicker">YOUR TABLE</span><h2>Game setup</h2></div><button class="text-btn" id="newGameBtn">New game ↗</button></div>
+          <div class="setup-card">
+            <label class="field-label" for="playerCount">PLAYERS</label>
+            <div class="segmented" id="playerCount" role="group" aria-label="Number of players">
+              <button data-count="2">2</button><button data-count="3">3</button><button class="selected" data-count="4">4</button>
+            </div>
+            <label class="field-label mode-label" for="modeSelect">GAME MODE</label>
+            <select id="modeSelect"><option value="friends">Pass &amp; play</option><option value="computer">Play vs computer</option></select>
+            <div class="player-list" id="playerList"></div>
+            <button class="primary-btn" id="startBtn"><span>Start a new game</span><span>→</span></button>
+          </div>
+          <div class="turn-card">
+            <div class="turn-top"><span class="section-kicker">NOW PLAYING</span><span class="turn-number" id="turnNumber">TURN 01</span></div>
+            <div class="active-player" id="activePlayer"></div>
+            <div class="dice-row"><button class="dice" id="rollBtn" aria-label="Roll the dice"><span id="diceFace">⚄</span></button><div class="dice-hint" id="diceHint">Roll to begin your turn<span>Tap the dice or press Space</span></div></div>
+            <div class="move-status" id="moveStatus" aria-live="polite">Choose a pawn after rolling.</div>
+          </div>
+          <div class="rules-card"><div class="rules-icon">✧</div><div><b>Quick rules</b><p>Roll a 6 to leave base. Capture rivals to send them home. Get all 4 pawns to the center to win.</p></div></div>
+        </aside>
+        <section class="board-column">
+          <div class="board-toolbar"><div><span class="section-kicker">THE BATTLEFIELD</span><h2>Royal square</h2></div><div class="board-tools"><span class="players-online" id="playersOnline">4 PLAYERS</span><button class="icon-btn" id="resetBtn" title="Restart current game" aria-label="Restart current game">↻</button></div></div>
+          <div class="board-frame"><div class="board" id="board" aria-label="Ludo board"></div><div class="board-overlay" id="winOverlay" hidden><div class="win-card"><span class="win-crown">♛</span><p class="eyebrow">BOARD CHAMPION</p><h2 id="winnerText">Red wins!</h2><p>Every pawn made it home. What a run.</p><button class="primary-btn" id="playAgainBtn">Play again <span>→</span></button></div></div></div>
+          <div class="legend"><span><i class="legend-dot red"></i>Ruby</span><span><i class="legend-dot green"></i>Jade</span><span><i class="legend-dot yellow"></i>Gold</span><span><i class="legend-dot blue"></i>Sapphire</span><span class="legend-note">✦ Star squares are safe</span></div>
+        </section>
+      </section>
+    </main>
+    <footer><span>Made for friendly rivalries.</span><span>ONE BOARD · ENDLESS REMATCHES</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
